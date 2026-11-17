@@ -28,13 +28,8 @@ const groups = [
     title: 'DEPI AI Engineering',
     icon: SiScikitlearn,
     description:
-<<<<<<< Updated upstream
       'AI Engineering training focused on machine learning workflows, model development, deployment, and MLOps concepts.',
     skills: ['Deep Learning', 'PyTorch', 'TensorFlow', 'LLM', 'fine-tuning'],
-=======
-      'AI Engineering training focused on Agents workflows, model development, Agentic AI, and MLOps concepts.',
-    skills: ['Deep Learning', 'PyTorch', 'TensorFlow', 'LLM', 'fine-tuning','Deep Learning'],
->>>>>>> Stashed changes
   },
   {
     title: 'IoT Project',
