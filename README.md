@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-Then open the Vite URL shown in your terminal, usually `http://localhost:5173`.
+Then open the Vite URL shown in your terminal.
 
 ## Production build
 
