@@ -24,7 +24,7 @@ const badges = [
   {
     name: 'Digital Egyptian Pioneer Program, Data scientist intern',
     src: 'Screenshot_20261204_192756.png',
-    href: 'Copy of Certifi.pdf',
+    href: '/Copy%20of%20Certifi.pdf',
   },{
     name: 'Business English from Berlitz Egypt',
     src: 'Screenshot_20261204_192838.png',
