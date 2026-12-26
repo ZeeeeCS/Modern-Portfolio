@@ -1,4 +1,5 @@
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   FaAws,
@@ -18,10 +19,23 @@ import {
 
 const groups = [
   {
-    title: 'DEPI Data Science Training',
+    title: 'TechTrek Internship',
     icon: FaPython,
     description:
-      'Data Science training focused on data analysis, machine learning, Python, and building practical data-driven applications.',
+      'Completed TechTrek Academy’s 120-hour Advanced Data Science & AI Full Roadmap, including a traffic sign recognition capstone project.',
+    details:
+      'Practical experience in:\n• Python, Pandas, NumPy, SQL, and Statistics\n• Machine Learning and Model Evaluation\n• Deep Learning and NLP\n• Cloud Computing, Big Data, and MLOps\n• Generative AI and Agentic Automation\n\nFor the capstone, I developed a Traffic Sign Recognition system using computer vision and deep learning, applying the workflow from data preparation and model training to evaluation and real-world prediction. This experience strengthened my interest in Artificial Intelligence, Computer Vision, and Data Science. Thanks to TechTrek for the training.',
+    link: 'https://lnkd.in/p/eq3CrhnZ',
+    linkLabel: 'View internship post',
+    skills: ['Internship', 'TechTrek'],
+  },
+  {
+    title: 'DEPI Data Science Intern',
+    icon: FaPython,
+    description:
+      'Data science internship focused on data analysis, machine learning, Python, and building practical data-driven applications.',
+    link: 'https://lnkd.in/p/e9RA2w2Q',
+    linkLabel: 'View internship post',
     skills: ['Python', 'Pandas', 'Scikit-learn', 'Jupyter'],
   },
   {
@@ -29,6 +43,8 @@ const groups = [
     icon: SiScikitlearn,
     description:
       'AI Engineering training focused on machine learning workflows, model development, deployment, and MLOps concepts.',
+    details:
+      'Covered the path from preparing and training models through deployment, with an introduction to modern MLOps practices.',
     skills: ['Deep Learning', 'PyTorch', 'TensorFlow', 'LLM', 'fine-tuning'],
   },
   {
@@ -36,11 +52,15 @@ const groups = [
     icon: FaReact,
     description:
       'Built an ESP32-based pet-feeding system using IR and water-level sensors to monitor feeding and fluid needs.',
+    details:
+      'The ESP32 reads the sensors and supports monitoring feeding activity and water levels as part of the connected pet-care system.',
     skills: ['ESP32', 'C++', 'MQTT', 'Flutter', 'Supabase'],
   },
 ]
 
 export default function Internship() {
+  const [expandedCards, setExpandedCards] = useState({})
+
   return (
     <section
       id="internship"
@@ -66,43 +86,91 @@ export default function Internship() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {groups.map((group, index) => {
               const Icon = group.icon
+              const isExpanded = Boolean(expandedCards[group.title])
+              const hasDetails = Boolean(group.details)
+              const toggleExpanded = () =>
+                setExpandedCards((current) => ({
+                  ...current,
+                  [group.title]: !current[group.title],
+                }))
 
               return (
                 <motion.div
                   key={group.title}
+                  role={group.link && !hasDetails ? 'link' : 'button'}
+                  tabIndex={0}
+                  onClick={(event) => {
+                    if (window.getSelection()?.toString()) return
+                    if (group.link && !hasDetails) {
+                      window.open(group.link, '_blank', 'noopener,noreferrer')
+                    } else {
+                      toggleExpanded()
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.target !== event.currentTarget) return
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      if (group.link && !hasDetails) {
+                        window.open(group.link, '_blank', 'noopener,noreferrer')
+                      } else {
+                        toggleExpanded()
+                      }
+                    }
+                  }}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.12 }}
                   whileHover={{ y: -8 }}
-                  className="group rounded-3xl border border-black/10 bg-paper p-6 shadow-sm transition dark:border-white/10 dark:bg-ink"
+                  className="group h-full cursor-pointer rounded-3xl border border-black/10 bg-paper p-6 shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-white/10 dark:bg-ink"
                 >
-                  {/* Icon */}
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-black/10 bg-black/[0.03] dark:border-white/10 dark:bg-white/[0.04]">
-                    <Icon className="text-2xl text-accent transition-transform duration-300 group-hover:scale-110" />
-                  </div>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-black/10 bg-black/[0.03] dark:border-white/10 dark:bg-white/[0.04]">
+                      <Icon className="text-2xl text-accent transition-transform duration-300 group-hover:scale-110" />
+                    </div>
 
-                  {/* Title */}
-                  <h3 className="mt-6 font-display text-xl font-bold">
-                    {group.title}
-                  </h3>
+                    <h3 className="mt-6 font-display text-xl font-bold">
+                      {group.title}
+                    </h3>
 
-                  {/* Description */}
-                  <p className="mt-4 text-sm leading-6 text-black/60 dark:text-white/60">
-                    {group.description}
-                  </p>
+                    <p className="mt-4 text-sm leading-6 text-black/60 dark:text-white/60">
+                      {group.description}
+                    </p>
 
-                  {/* Skills */}
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-black/10 px-3 py-1.5 text-xs font-medium dark:border-white/10"
+                    {isExpanded && group.details && (
+                      <p className="mt-3 whitespace-pre-line text-sm leading-6 text-black/60 dark:text-white/60">
+                        {group.details}
+                      </p>
+                    )}
+
+                    {group.link ? (
+                      <a
+                        href={group.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(event) => event.stopPropagation()}
+                        className="mt-5 inline-flex rounded-full border border-accent/30 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
-                        {skill}
+                        {group.linkLabel}
+                        <span className="ml-2" aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span className="mt-5 inline-flex rounded-full border border-accent/30 px-4 py-2 text-sm font-semibold text-accent transition group-hover:bg-accent/10">
+                        {isExpanded ? 'Show less' : 'More details'}
+                        <span className="ml-2" aria-hidden="true">↗</span>
                       </span>
-                    ))}
-                  </div>
+                    )}
+
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {group.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-full border border-black/10 px-3 py-1.5 text-xs font-medium dark:border-white/10"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                 </motion.div>
               )
             })}

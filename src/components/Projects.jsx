@@ -56,7 +56,7 @@ export default function Projects() {
   }, [])
 
   const visibleRepos = useMemo(() => {
-    if (filter === 'All') return repos
+    if (filter === 'All') return repos.filter((repo) => repo.stargazers_count > 0)
     if (filter === 'Forks') return repos.filter((repo) => repo.fork)
 
     const normalizedFilter = filter.toLowerCase()
@@ -135,15 +135,31 @@ export default function Projects() {
           {visibleRepos.map((repo, index) => (
             <motion.article
               key={repo.id}
+              role="link"
+              tabIndex={0}
+              onClick={(event) => {
+                if (
+                  event.target.closest('a, button') ||
+                  window.getSelection()?.toString()
+                ) return
+                window.open(repo.html_url, '_blank', 'noopener,noreferrer')
+              }}
+              onKeyDown={(event) => {
+                if (event.target !== event.currentTarget) return
+                if (event.key === 'Enter') {
+                  window.open(repo.html_url, '_blank', 'noopener,noreferrer')
+                }
+              }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: index * 0.03 }}
               whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-3xl border border-black/10 bg-paper p-6 dark:border-white/10 dark:bg-ink"
+              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-black/10 bg-paper p-6 dark:border-white/10 dark:bg-ink"
             >
-              <div className="absolute inset-x-0 top-0 h-1 bg-accent opacity-0 transition group-hover:opacity-100" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-1 bg-accent opacity-0 transition group-hover:opacity-100" />
 
+              <div className="relative z-10">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h3 className="font-display text-xl font-bold">
@@ -202,7 +218,7 @@ export default function Projects() {
                 </span>
               </div>
 
-              <div className="mt-6 flex gap-2 opacity-100 transition md:pointer-events-none md:translate-y-2 md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:translate-y-0 md:group-hover:opacity-100">
+              <div className="pointer-events-auto mt-6 flex gap-2 opacity-100 transition md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
                 {repo.homepage && (
                   <a
                     href={repo.homepage}
@@ -224,6 +240,7 @@ export default function Projects() {
                   <FiGithub />
                   GitHub
                 </a>
+              </div>
               </div>
             </motion.article>
           ))}
