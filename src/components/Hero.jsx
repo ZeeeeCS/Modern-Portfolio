@@ -1,82 +1,63 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { FiArrowUpRight, FiDownload, FiTerminal } from 'react-icons/fi'
+import { FiArrowUpRight, FiDownload, FiMapPin, FiTerminal } from 'react-icons/fi'
 import { site } from '../data/site'
-
-const phrases = ['Freelancer', 'AI Applications.', 'ML apps.', 'Web apps.', 'Rag systems','Chatbots','with AI-Tools.', 'Multi-agents.']
-
-function TypingLine() {
-  const [phraseIndex, setPhraseIndex] = useState(0)
-  const [text, setText] = useState('')
-  const [deleting, setDeleting] = useState(false)
-  const displayTime = 1000
-  useEffect(() => {
-    const current = phrases[phraseIndex]
-    const speed = deleting ? 45 : 80
-    const timer = window.setTimeout(() => {
-      if (!deleting && text === current) {
-        setDeleting(true)
-        return
-      }
-      if (deleting && text === '') {
-        setDeleting(false)
-        setPhraseIndex((index) => (index + 1) % phrases.length)
-        return
-      }
-      setText((value) => deleting ? value.slice(0, -1) : current.slice(0, value.length + 1))
-    }, !deleting && text === current ? displayTime : speed)
-
-    return () => window.clearTimeout(timer)
-  }, [text, deleting, phraseIndex])
-
-  return (
-    
-    <span className="text-black/85 dark:text-white/85">
-      {text}
-      <span className="ml-1 inline-block h-[1.1em] w-[2px] translate-y-1 animate-pulse bg-accent" />
-      
-    </span>
-  )
-}
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-36 sm:pt-44">
+    <section id="home" className="relative overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-36">
       <div className="pointer-events-none absolute -right-24 top-28 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
       <div className="site-shell">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(80px,0.55fr)] items-center gap-x-3 gap-y-8 sm:grid-cols-2 sm:gap-8 lg:min-h-[calc(100svh-9rem)] lg:gap-x-12 lg:gap-y-0">
+          <div className="py-5 sm:py-10 lg:py-14">
+            <div className="mb-5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.025] px-2.5 py-1.5 text-[9px] font-medium leading-4 dark:border-white/10 dark:bg-white/[0.03] sm:mb-7 sm:gap-2 sm:px-3 sm:py-2 sm:text-xs">
+              <FiTerminal className="shrink-0 text-accent" />
+              <span>Alexandria, Egypt · Open to opportunities</span>
+            </div>
 
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="max-w-4xl"
-        >
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.025] px-3 py-2 text-xs font-medium dark:border-white/10 dark:bg-white/[0.03]">
-            <FiTerminal className="text-accent" />
-            Alexandria, Egypt · Open to opportunities
+            <h1 className="font-display text-3xl font-bold leading-[0.94] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+              Hi, I’m <span className="text-accent">Ali.</span>
+              <br />
+              I build
+              <br />
+              <span className="text-black/85 dark:text-white/85">AI-models.</span>
+            </h1>
           </div>
 
-          <p className="eyebrow mb-5">{site.role}</p>
-          <h1 className="font-display text-5xl font-bold leading-[0.96] tracking-[-0.055em] sm:text-7xl lg:text-8xl">
-            Hi, I’m <span className="text-accent">Ali.</span>
-            <br />
-            I build 
-            <br />
-            <span className="text-black/20 dark:text-white/20">{`<`}</span>
-            <TypingLine />
-            <span className="text-black/20 dark:text-white/20">{` />`}</span>
-          </h1>
-
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-20 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-black/35 dark:text-white/35"
-        >
-          <span className="h-px w-10 bg-current" /> Scroll to explore
-        </motion.div>
+          <figure className="mx-auto mt-12 w-full max-w-[160px] self-start sm:mt-14 sm:max-w-[220px] lg:max-w-[260px] lg:justify-self-center">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-black/10 bg-black/[0.025] p-2 shadow-xl shadow-black/10 dark:border-white/10 dark:bg-white/[0.025]">
+              <img
+                src="/profile-event.jpg"
+                alt="Ali Youssef at a technology event"
+                className="aspect-[3/4] w-full rounded-[1.25rem] object-cover object-center"
+              />
+              
+            </div>
+            <figcaption className="relative left-1/2 mt-2 w-max max-w-none -translate-x-1/2 whitespace-nowrap text-center font-display text-[10px] font-bold uppercase tracking-[0.08em] text-accent sm:text-sm sm:tracking-[0.2em] lg:text-lg">
+              {site.role}
+            </figcaption>
+          </figure>
+          <div id="about" className="col-span-2 scroll-mt-28">
+            <p className="eyebrow">01 · About</p>
+            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-4xl">
+              A Software Engineer.
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-black/60 dark:text-white/60 sm:text-base sm:leading-8">
+              I enjoy turning ideas into useful applications, from building a
+              clinic RAG bot with trusted medical data to creating analysis and
+              dashboards, testing models, and shipping a usable result. Outside
+              the terminal, I sharpen my problem-solving skills and explore
+              tools and Linux distributions such as Fedora and Ubuntu.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#projects" className="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-sm font-bold text-black transition hover:-translate-y-1 hover:shadow-glow">
+                View Projects
+                <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+              <a href={site.resume} className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/15 px-5 py-3.5 text-sm font-bold transition hover:-translate-y-1 hover:border-accent dark:border-white/15">
+                <FiDownload /> Download Resume
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

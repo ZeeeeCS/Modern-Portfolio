@@ -1,24 +1,43 @@
-import { useEffect, useState } from 'react'
-import About from './components/About'
+import { useEffect, useRef, useState } from 'react'
 import Contact from './components/Contact'
 import Hero from './components/Hero'
 import NavBar from './components/NavBar'
 import Projects from './components/Projects'
 import Internship from './components/Internship'
 import Skills from './components/Skills'
+import Work from './components/Work'
 import { useTheme } from './hooks/useTheme'
 import { navItems } from './data/site'
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
   const [activeSection, setActiveSection] = useState('home')
+  const pendingNavTarget = useRef(null)
 
   useEffect(() => {
     const sections = navItems.map((item) => document.getElementById(item.href.slice(1))).filter(Boolean)
     const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-      if (visible) setActiveSection(visible.target.id)
-    }, { threshold: [0.2, 0.4, 0.6], rootMargin: '-15% 0px -50% 0px' })
+      const activeLine = window.innerHeight * 0.3
+      const pendingTarget = sections.find((section) => section.id === pendingNavTarget.current)
+
+      if (pendingTarget) {
+        const rect = pendingTarget.getBoundingClientRect()
+        if (rect.top <= activeLine && rect.bottom > activeLine) {
+          setActiveSection(pendingTarget.id)
+          pendingNavTarget.current = null
+        }
+        return
+      }
+
+      if (!entries.some((entry) => entry.isIntersecting)) return
+
+      const current = sections
+        .map((section) => ({ section, rect: section.getBoundingClientRect() }))
+        .filter(({ rect }) => rect.top <= activeLine && rect.bottom > activeLine)
+        .sort((a, b) => Math.abs(a.rect.top - activeLine) - Math.abs(b.rect.top - activeLine))[0]
+
+      if (current) setActiveSection(current.section.id)
+    }, { threshold: 0, rootMargin: '-30% 0px -60% 0px' })
 
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
@@ -26,10 +45,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-paper text-ink transition-colors dark:bg-ink dark:text-paper">
-      <NavBar theme={theme} toggleTheme={toggleTheme} activeSection={activeSection} />
+      <NavBar
+        theme={theme}
+        toggleTheme={toggleTheme}
+        activeSection={activeSection}
+        onNavigate={(sectionId) => {
+          pendingNavTarget.current = sectionId
+          setActiveSection(sectionId)
+        }}
+      />
       <main>
         <Hero />
-        <About />
+        <Work />
         <Internship />
         <Skills />
 

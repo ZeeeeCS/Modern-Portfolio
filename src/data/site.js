@@ -4,7 +4,7 @@ export const site = {
   email: 'aliyossef.ds@gmail.com',
   github: 'https://github.com/ZeeeeCS',
   linkedin: 'https://www.linkedin.com/in/ali-yo/',
-  resume: '/AliAhmed_MachineEngineerCv.pdf',
+  resume: '/AliAhmed_AICv.pdf',
   mostaql: 'https://mostaql.com/u/ali_youssef_Jr',
   khamsat: 'https://khamsat.com/user/ali_youssef_Jr',
   nafzly: 'https://nafezly.com/u/Aliyossef',
@@ -13,7 +13,7 @@ export const site = {
 
 export const navItems = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
   { label: 'Internship', href: '#internship' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },

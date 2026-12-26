@@ -76,7 +76,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="site-shell scroll-mt-28 py-28 sm:py-36"
+      className="site-shell scroll-mt-28 py-16 sm:py-24 lg:py-32"
     >
       <motion.div
         initial={{ opacity: 0, y: 28 }}
@@ -155,7 +155,7 @@ export default function Projects() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: index * 0.03 }}
               whileHover={{ y: -5 }}
-              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-black/10 bg-paper p-6 dark:border-white/10 dark:bg-ink"
+              className="group relative cursor-pointer overflow-hidden rounded-3xl border border-black/10 bg-paper p-5 dark:border-white/10 dark:bg-ink sm:p-6"
             >
               <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-1 bg-accent opacity-0 transition group-hover:opacity-100" />
 
@@ -197,7 +197,7 @@ export default function Projects() {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center gap-4 text-xs text-black/45 dark:text-white/45">
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-black/45 dark:text-white/45">
                 <span className="inline-flex items-center gap-1">
                   <FiMapPin />
                   {repo.owner.location || 'Location not available'}
