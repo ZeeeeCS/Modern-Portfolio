@@ -12,10 +12,10 @@ export default function Contact() {
 
   return (
     <section id="contact" className="border-t border-black/10 bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.02]">
-      <div className="site-shell scroll-mt-28 py-28 sm:py-36">
+      <div className="site-shell scroll-mt-28 py-16 sm:py-24 lg:py-32">
         <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} className="max-w-3xl">
           <p className="eyebrow">06 · Contact</p>
-          <h2 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-6xl">Let’s build something useful.</h2>
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:mt-5 sm:text-5xl lg:text-6xl">Let’s build something useful.</h2>
           <p className="mt-5 text-base leading-8 text-black/55 dark:text-white/55">A project, an internship, a data problem, or just a good technical conversation — my inbox is open.</p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2">

@@ -161,8 +161,8 @@ export default function Projects() {
 
               <div className="relative z-10">
               <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-xl font-bold">
+                <div className="min-w-0 flex-1">
+                  <h3 className="break-words font-display text-base font-bold sm:text-xl">
                     {repo.name}
                   </h3>
                   {repo.fork && (
