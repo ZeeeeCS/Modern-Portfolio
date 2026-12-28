@@ -1,3 +1,4 @@
+/* Global theme, layout utilities, and animation styles for the portfolio. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -37,12 +38,17 @@ body {
 .marquee-mask {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  scrollbar-width: none;
+}
+
+.marquee-mask::-webkit-scrollbar {
+  display: none;
 }
 
 .marquee-track {
+  /* Two badge sets make it possible to wrap the scroll position without a gap. */
   display: flex;
   width: max-content;
-  will-change: transform;
 }
 
 .marquee-set {
@@ -53,38 +59,8 @@ body {
   padding-right: 1rem;
 }
 
-.marquee-left {
-  animation: marquee-left 18s linear infinite;
-}
-
-.marquee-right {
-  animation: marquee-right 18s linear infinite;
-}
-
-.marquee-mask:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-left {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marquee-right {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
+  .marquee-mask {
+    scroll-behavior: auto;
   }
 }

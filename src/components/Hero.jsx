@@ -1,3 +1,4 @@
+// Renders the introduction, profile image, and primary portfolio links.
 import { FiArrowUpRight, FiDownload, FiMapPin, FiTerminal } from 'react-icons/fi'
 import { site } from '../data/site'
 
@@ -32,6 +33,7 @@ export default function Hero() {
               
             </div>
             <figcaption className="relative left-1/2 mt-2 w-max max-w-none -translate-x-1/2 whitespace-nowrap text-center font-display text-[10px] font-bold uppercase tracking-[0.08em] text-accent sm:text-sm sm:tracking-[0.2em] lg:text-lg">
+              {/* Pull the role label from shared site data to keep it consistent. */}
               {site.role}
             </figcaption>
           </figure>

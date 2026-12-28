@@ -1,9 +1,11 @@
+// Renders the portfolio contact section and social links.
 import { motion } from 'framer-motion'
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 import { FaXTwitter } from 'react-icons/fa6'
 import { site } from '../data/site'
 
 export default function Contact() {
+  // Render contact methods from the URLs stored in the shared site config.
   const links = [
     { label: 'Email', href: `mailto:${site.email}`, icon: FiMail },
     { label: 'GitHub', href: site.github, icon: FiGithub },

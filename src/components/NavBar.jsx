@@ -1,11 +1,14 @@
+// Renders responsive section navigation and theme controls.
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi'
 import { navItems } from '../data/site'
 
 export default function NavBar({ theme, toggleTheme, activeSection, onNavigate }) {
+  // Controls whether the compact navigation links are shown on small screens.
   const [menuOpen, setMenuOpen] = useState(false)
 
+  // Share link markup between desktop and mobile while using distinct motion IDs.
   const renderLinks = (mobile = false) =>
     navItems.map((item) => {
       const isActive = activeSection === item.href.slice(1)
@@ -44,6 +47,7 @@ export default function NavBar({ theme, toggleTheme, activeSection, onNavigate }
 
             <div className="hidden items-center gap-1 md:flex">{renderLinks()}</div>
 
+            {/* Functional updates always toggle the latest menu state. */}
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}

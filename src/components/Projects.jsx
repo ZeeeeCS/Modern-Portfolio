@@ -1,3 +1,4 @@
+// Loads public GitHub repositories and displays filterable project cards.
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { FiExternalLink, FiGithub, FiStar, FiMapPin, FiGitBranch } from 'react-icons/fi'
@@ -19,6 +20,7 @@ export default function Projects() {
   const [error, setError] = useState(false)
 
   useEffect(() => {
+    // Abort the request if this section unmounts before GitHub responds.
     const controller = new AbortController()
 
     async function loadRepos() {
@@ -32,6 +34,7 @@ export default function Projects() {
 
         const data = await response.json()
 
+        // Sort by stars first, using the last update date to break ties.
         setRepos(
           data.sort((a, b) => {
               // ⭐ Starred projects first
@@ -56,6 +59,7 @@ export default function Projects() {
   }, [])
 
   const visibleRepos = useMemo(() => {
+    // The default view focuses on starred projects; other filters include all matches.
     if (filter === 'All') return repos.filter((repo) => repo.stargazers_count > 0)
     if (filter === 'Forks') return repos.filter((repo) => repo.fork)
 
@@ -63,6 +67,7 @@ export default function Projects() {
     const languageFilters = ['python', 'javascript', 'jupyter notebook']
 
     return repos.filter((repo) => {
+      // Languages come from GitHub's language field; other filters use repository topics.
       if (languageFilters.includes(normalizedFilter)) {
         return (repo.language || '').toLowerCase() === normalizedFilter
       }

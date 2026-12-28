@@ -1,3 +1,4 @@
+// Composes the portfolio sections and tracks the active navigation section.
 import { useEffect, useRef, useState } from 'react'
 import Contact from './components/Contact'
 import Hero from './components/Hero'
@@ -12,11 +13,14 @@ import { navItems } from './data/site'
 export default function App() {
   const { theme, toggleTheme } = useTheme()
   const [activeSection, setActiveSection] = useState('home')
+  // Keep track of clicked navigation targets until they reach the viewport's active line.
   const pendingNavTarget = useRef(null)
 
   useEffect(() => {
+    // Observe only the sections listed in the shared navigation data.
     const sections = navItems.map((item) => document.getElementById(item.href.slice(1))).filter(Boolean)
     const observer = new IntersectionObserver((entries) => {
+      // The line keeps active-section changes consistent while scrolling between sections.
       const activeLine = window.innerHeight * 0.3
       const pendingTarget = sections.find((section) => section.id === pendingNavTarget.current)
 
@@ -31,6 +35,7 @@ export default function App() {
 
       if (!entries.some((entry) => entry.isIntersecting)) return
 
+      // Pick the section currently crossing the active line, even if several intersect.
       const current = sections
         .map((section) => ({ section, rect: section.getBoundingClientRect() }))
         .filter(({ rect }) => rect.top <= activeLine && rect.bottom > activeLine)

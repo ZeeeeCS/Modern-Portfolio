@@ -1,3 +1,5 @@
+// Shared portfolio identity, contact links, and navigation data.
+// Keep personal details and external profile URLs in one place for all sections.
 export const site = {
   name: 'Ali Youssef',
   role: 'Data Science & AI Engineer',
@@ -11,6 +13,7 @@ export const site = {
   
 }
 
+// Each href must match a section id rendered by the portfolio.
 export const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'Work', href: '#work' },

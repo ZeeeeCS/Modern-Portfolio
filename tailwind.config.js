@@ -1,3 +1,4 @@
+// Defines Tailwind content paths, theme colors, fonts, and dark mode.
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],

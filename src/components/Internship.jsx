@@ -1,3 +1,4 @@
+// Displays internship and training cards with expandable details.
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
@@ -59,6 +60,7 @@ const groups = [
 ]
 
 export default function Internship() {
+  // Store expansion state by card title so each card opens independently.
   const [expandedCards, setExpandedCards] = useState({})
 
   return (
@@ -88,6 +90,7 @@ export default function Internship() {
               const Icon = group.icon
               const isExpanded = Boolean(expandedCards[group.title])
               const hasDetails = Boolean(group.details)
+              // Preserve other cards' state while toggling only the selected card.
               const toggleExpanded = () =>
                 setExpandedCards((current) => ({
                   ...current,
@@ -100,6 +103,7 @@ export default function Internship() {
                   role={group.link && !hasDetails ? 'link' : 'button'}
                   tabIndex={0}
                   onClick={(event) => {
+                    // Avoid opening a card when the user is selecting its text.
                     if (window.getSelection()?.toString()) return
                     if (group.link && !hasDetails) {
                       window.open(group.link, '_blank', 'noopener,noreferrer')
@@ -108,6 +112,7 @@ export default function Internship() {
                     }
                   }}
                   onKeyDown={(event) => {
+                    // Let the card itself support keyboard activation without duplicating link actions.
                     if (event.target !== event.currentTarget) return
                     if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault()

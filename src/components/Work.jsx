@@ -1,6 +1,8 @@
+// Shows freelance marketplace links in the work section.
 import { FiArrowUpRight } from 'react-icons/fi'
 import { site } from '../data/site'
 
+// Build marketplace cards from the shared profile URLs.
 const workLinks = [
   { label: 'مستقل', href: site.mostaql },
   { label: 'خمسات', href: site.khamsat },
