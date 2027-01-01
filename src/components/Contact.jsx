@@ -9,7 +9,8 @@ export default function Contact() {
   const links = [
     { label: 'Email', href: `mailto:${site.email}`, icon: FiMail },
     { label: 'GitHub', href: site.github, icon: FiGithub },
-    { label: 'LinkedIn', href: site.linkedin, icon: FiLinkedin }
+    { label: 'LinkedIn', href: site.linkedin, icon: FiLinkedin },
+ { label: 'Whatsapp', href: site.whatsapp, icon: 'W' }
   ]
 
   return (
