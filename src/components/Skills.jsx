@@ -6,8 +6,8 @@ import { SiJupyter, SiMlflow, SiPandas, SiScikitlearn, SiStreamlit } from 'react
 import { FiChevronLeft, FiChevronRight, FiFileText } from 'react-icons/fi'
 
 const groups = [
-  { title: 'Languages', items: [{ name: 'Python', icon: FaPython }, { name: 'Java', icon: FaJava }, { name: 'SQL', icon: SiJupyter }] },
-  { title: 'Frameworks & Libraries', items: [{ name: 'React', icon: FaReact }, { name: 'Pandas', icon: SiPandas },{ name: 'FastAPI', icon: SiPandas }, { name: 'Scikit-learn', icon: SiScikitlearn }, { name: 'TensorFlow', icon: SiScikitlearn }, { name: 'PyTorch', icon: SiScikitlearn }, { name: 'Streamlit', icon: SiStreamlit }] },
+  { title: 'Languages', items: [{ name: 'Python', icon: FaPython }, { name: 'Java', icon: FaJava },{ name: 'JavaScript', icon: FaJava }, { name: 'SQL', icon: SiJupyter }] },
+  { title: 'Frameworks & Libraries', items: [{ name: 'React', icon: FaReact }, { name: 'Pandas', icon: SiPandas },{ name: 'FastAPI', icon: SiPandas }, { name: 'Scikit-learn', icon: SiScikitlearn }, { name: 'TensorFlow', icon: SiScikitlearn }, { name: 'PyTorch', icon: SiScikitlearn }, { name: 'Streamlit', icon: SiStreamlit },{ name: 'LangGraph', icon: SiStreamlit },{ name: 'Langfuse', icon: SiStreamlit }] },
   { title: 'Tools', items: [{ name: 'AWS', icon: FaAws }, { name: 'Git', icon: FaGitAlt }, { name: 'GitHub', icon: FaGithub }, { name: 'MLflow', icon: SiMlflow }] },
 ]
 
