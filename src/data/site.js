@@ -6,6 +6,7 @@ export const site = {
   email: 'aliyossef.ds@gmail.com',
   github: 'https://github.com/ZeeeeCS',
   linkedin: 'https://www.linkedin.com/in/ali-yo/',
+  whatsapp:'https://wa.me/swe.Ali?s=t',
   resume: '/AliAhmed_AICv.pdf',
   mostaql: 'https://mostaql.com/u/ali_youssef_Jr',
   khamsat: 'https://khamsat.com/user/ali_youssef_Jr',
